@@ -31,7 +31,19 @@ AX.25 frame bytes (no FCS)
   -> NRZI encode
   -> BPSK modulator   (RRC alpha 0.35, 5 samples/symbol, 48 kHz)
 ```
+## Payload
 
+5 bytes, little-endian. Python: `struct.pack("<HBbB", counter, volts_raw, temp_c, status)`
+
+| Byte | Field | Type | Meaning |
+|---|---|---|---|
+| 0–1 | Packet counter | uint16 | Starts at 0, +1 per packet, wraps at 65535 |
+| 2 | Battery voltage | uint8 | Volts = value × 0.02 (0–5.10 V) |
+| 3 | Temperature | int8 | Degrees C (−128 to 127) |
+| 4 | Status flags | uint8 | Bit 0 = solar OK, bit 1 = radio on, bits 2–7 = 0 |
+
+Test vector: counter 1, 3.30 V, 21 °C, solar OK + radio on
+-> `01 00 A5 15 03`
 ## Receive chain
 
 Receive is the exact reverse of transmit:
