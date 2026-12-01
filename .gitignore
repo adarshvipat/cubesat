@@ -3,6 +3,7 @@
 *.iq
 *.cf32
 *.raw
+*.ogg
 
 # Python
 __pycache__/
