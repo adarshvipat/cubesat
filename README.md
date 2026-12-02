@@ -14,3 +14,15 @@ for TEVEL2 (same modulation and framing):
 
 Result: CRC-valid 56-byte frames, source and destination callsign PICSAT,
 control 0x03, PID 0xF0.
+
+## Running the tests
+
+GNU Radio and gr-satellites come from conda-forge (installed here with
+Miniforge into a `cubesat` environment):
+
+    mamba create -n cubesat -c conda-forge "gnuradio-satellites>=5" pytest
+    mamba run -n cubesat python -m pytest
+
+`tests/test_bit_loopback.py` runs the bit-level TX chain in `framing/`
+(HDLC framer, G3RUH scrambler, NRZI) straight into gr-satellites'
+`ax25_deframer` and checks 10 frames come back intact and in order.
