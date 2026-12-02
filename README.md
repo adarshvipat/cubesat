@@ -26,3 +26,6 @@ Miniforge into a `cubesat` environment):
 `tests/test_bit_loopback.py` runs the bit-level TX chain in `framing/`
 (HDLC framer, G3RUH scrambler, NRZI) straight into gr-satellites'
 `ax25_deframer` and checks 10 frames come back intact and in order.
+`tests/test_modulation.py` checks the BPSK modulator's WAV output (48 kHz
+mono, no clipping, power within 5-19 kHz) and that its matched-filtered
+symbols match the transmitted bits.
